@@ -1,134 +1,136 @@
-﻿# OpenCode Wrapped 2026
+﻿[English](README.md) | [Русский](README.ru.md)
 
-Твой год с **OpenCode** и **OpenChamber**, рассказанный как итоги года в музыкальном сервисе. Локальное мобильное веб-приложение: данные не покидают компьютер.
+# OpenCode Wrapped 2026
 
-> Интерфейс и тексты — на русском и английском. Язык берётся из системы: русская система получает `ru`, любая другая — `en`. Выбрать вручную: `"lang": "ru"` в `wrapped.config.json` и заново `npm run collect`, либо `?lang=en` / `?lang=ru` в адресе для одного просмотра.
+Your year with **OpenCode** and **OpenChamber**, told like a music streaming service's year-in-review. It is a local, mobile-first web app: it runs on your computer and your data never leaves it.
 
-## Что внутри
+> The app speaks **English and Russian**. The language is picked from your system: a Russian system gets Russian, any other gets English. To choose it yourself, set `"lang": "en"` or `"lang": "ru"` in `wrapped.config.json` and run `npm run collect` again. To switch only the interface for one visit, add `?lang=en` or `?lang=ru` to the address.
 
-- **29 вертикальных историй**: сессии, проекты, токены, стоимость, инструменты, модели, темы, «возраст промптов», город-двойник, итоговая карточка.
-- **WebGL-фоны**, которые перетекают между историями.
-- **Генеративная музыка** в браузере: без аудиофайлов.
-- **Пачка карточек проектов**: полоску надо оторвать, карточки смахиваются.
-- **Итоговая карточка** 1080×1920 PNG: можно сохранить или отправить.
-- Темы года, топ-сессии, минуты, токены и стоимость, вызовы инструментов, изменённые файлы, слово и фраза года.
+## What's inside
 
-## Платформы
+- **29 vertical stories**: sessions, projects, tokens, cost, tools, models, topics, prompt age, a twin city, and a summary card.
+- **WebGL backgrounds** that crossfade between stories.
+- **Generative music** made in the browser. No audio files.
+- **A pack of project cards**: pull the strip to open it, swipe the cards away.
+- **A summary card** you can save or share as a 1080×1920 PNG.
+- Topics of the year, top sessions, minutes, tokens and cost, tool calls, files changed, phrase and word of the year.
 
-macOS, Windows, Linux.
+## Platforms
 
-| Нужно | Зачем |
+Works on **macOS, Windows and Linux**.
+
+| You need | Why |
 | --- | --- |
-| Node.js 22.5 или новее | читает SQLite базы OpenCode и запускает локальный сервер |
-| Современный браузер | показывает приложение |
+| Node.js 22.5 or newer | reads OpenCode's SQLite database and runs the local server |
+| A modern browser | shows the app |
 
-Зависимостей нет: `npm install` не нужен. Шага сборки тоже нет.
+There are no dependencies, so `npm install` is not needed. There is no build step.
 
-## Быстрый старт
+## Quick start
 
 ```bash
-npm run collect   # читает ~/.local/share/opencode/opencode.db → data/wrapped.json
-npm run check     # показывает, что попадёт на экраны
-npm run serve     # локальный сервер
+npm run collect   # reads ~/.local/share/opencode/opencode.db → data/wrapped.json
+npm run check     # shows what the screens will display
+npm run serve     # starts the local server
 ```
 
-Открой **http://127.0.0.1:5174/app/** и нажми «Поехали». Этот тап включает звук.
+Then open **http://127.0.0.1:5174/app/** and press "Let's go". That tap also turns the sound on.
 
-## Откуда данные
+## Data sources
 
-| Источник | Что берётся | Где лежит |
+| Source | What is taken | Where it is read from |
 | --- | --- | --- |
-| **OpenCode** | Сессии, сообщения, токены, стоимость, модели, агенты, инструменты, изменённые файлы | `~/.local/share/opencode/opencode.db` |
-| **OpenChamber** | Чаты, запущенные в OpenChamber, считаются отдельным «проектом» и источником историй | те же таблицы, каталог `~/.config/openchamber/chats/…` |
+| **OpenCode** | Sessions, messages, tokens, cost, models, agents, tools, files changed | `~/.local/share/opencode/opencode.db` |
+| **OpenChamber** | Chats started in OpenChamber are counted as one more "project" and a source of stories | the same tables, under `~/.config/openchamber/chats/…` |
 
-Токены и стоимость точные: они записаны в базе для каждого ответа модели. Минуты — оценка по активности: события ближе 20 минут друг к другу считаются непрерывной работой.
+Tokens and cost are exact: OpenCode stores them for every model response. Minutes are an estimate from activity: events less than 20 minutes apart count as one continuous working block.
 
-Папка базы задаётся в `wrapped.config.json → dbPath`, если OpenCode хранит её нестандартно.
+Set `wrapped.config.json → dbPath` if OpenCode keeps its database somewhere else.
 
-## Настройки: `wrapped.config.json`
+## Settings: `wrapped.config.json`
 
-Создай файл в корне проекта. Все поля необязательные. После изменений запусти `npm run collect` ещё раз.
+Create the file in the project root. Every field is optional. Run `npm run collect` again after each change.
 
 ```json
 {
-  "lang": "ru",
+  "lang": "en",
   "gender": "m",
-  "name": "Вадим",
-  "city": { "name": "Москва", "country": "Россия", "lat": 55.75, "lon": 37.6 },
-  "renameProjects": { "untitled folder": "Мой сайт" },
+  "name": "Sam",
+  "city": { "name": "London", "country": "UK", "lat": 51.5, "lon": -0.1 },
+  "renameProjects": { "untitled folder": "My site" },
   "hideProjects": ["secret-client"],
   "plan": { "name": "OpenCode Zen", "priceUSD": 20 }
 }
 ```
 
-| Поле | Что делает |
+| Field | What it does |
 | --- | --- |
-| `lang` | `"ru"` или `"en"`: язык приложения и текстов из данных. По умолчанию — язык системы |
-| `gender` | `"f"` для форм «ты работала». Английский не зависит |
-| `name` | имя в приветствии, если системное не подходит |
-| `year` | другой год вместо 2026 |
-| `dbPath` | путь к `opencode.db` |
-| `city` | город: `name`, `country`, `lat`, `lon` |
-| `plan` | тариф: `name`, `priceUSD` — для экрана стоимости |
-| `renameProjects` | переименовать проект: папка → имя на экране |
-| `hideProjects` | убрать проекты по папке или имени |
+| `lang` | `"en"` or `"ru"`: the language of the app and of the texts made from your data. Default: your system language |
+| `gender` | `"f"` for feminine verb forms in Russian. English ignores it |
+| `name` | the name in the greeting, if the system one is wrong |
+| `year` | another year than 2026 |
+| `dbPath` | the path to `opencode.db` |
+| `city` | your city: `name`, `country`, `lat`, `lon` |
+| `plan` | your plan: `name`, `priceUSD` for the cost screen |
+| `renameProjects` | display names instead of folder names |
+| `hideProjects` | projects to leave out, by folder or name |
 
-Пути могут начинаться с `~`. В JSON на Windows пиши `E:/code` или `E:\\code`.
+Paths may start with `~`. In JSON on Windows write `E:/code` or `E:\\code`.
 
-## Полезные ссылки
+## Useful links
 
-| Ссылка | Что открывает |
+| Link | What it opens |
 | --- | --- |
-| `http://127.0.0.1:5174/app/` | твой Wrapped |
-| `http://127.0.0.1:5174/app/?lang=en` | интерфейс на английском |
-| `http://127.0.0.1:5174/app/#summary` | сразу итоговая карточка; другие id — в `app/js/stories/index.js` |
+| `http://127.0.0.1:5174/app/` | your Wrapped |
+| `http://127.0.0.1:5174/app/?lang=ru` | the interface in Russian |
+| `http://127.0.0.1:5174/app/#summary` | the summary card right away; other ids are in `app/js/stories/index.js` |
 
-## Открыть на телефоне
+## Open it on your phone
 
-Телефон и компьютер в одной Wi-Fi-сети.
+The phone and the computer must be on the same Wi-Fi.
 
 ```powershell
 $env:HOST="0.0.0.0"; npm run serve
 ```
 
-Открой `http://<ip-компьютера>:5174/app/` на телефоне.
+Then open `http://<your computer's ip>:5174/app/` on the phone.
 
-> В этом режиме любой в той же сети может открыть твои данные. Используй доверенную сеть и выключай сервер после.
+> In this mode anyone on the same network can open your data. Use a network you trust and stop the server when you are done.
 
-## Управление
+## Controls
 
-| Жест или клавиша | Действие |
+| Gesture or key | Action |
 | --- | --- |
-| Свайп вверх, колесо вниз, `↓`, `PageDown`, `Space`, `Enter` | следующая история |
-| Свайп вниз, колесо вверх, `↑`, `PageUp` | предыдущая |
-| `m` или кнопка звука | звук вкл/выкл |
-| Тап по теме №1 | примеры сессий |
-| Потянуть полоску на пачке | открыть карточки проектов |
-| Смахнуть карточку | следующий проект |
-| «Поделиться» на итоговой карточке | сохранить PNG 1080×1920 |
+| Swipe up, mouse wheel down, `↓`, `PageDown`, `Space`, `Enter` | next story |
+| Swipe down, mouse wheel up, `↑`, `PageUp` | previous story |
+| `m` or the sound button | sound on / off |
+| Tap topic no. 1 | show example sessions |
+| Pull the strip on the pack | open the pack of project cards |
+| Swipe a card sideways | next project card |
+| "Share" on the summary card | save the PNG (1080×1920) |
 
-## Приватность
+## Privacy
 
-- Всё считается локально: ни приложение, ни сборщик ничего не отправляют в сеть.
-- Личные данные лежат только в `data/wrapped.json`; git его игнорирует.
-- Сервер слушает `127.0.0.1`, пока ты сам не задашь `HOST`.
-- База OpenCode открывается **только для чтения**.
+- Everything is computed locally. The app and the collector send nothing anywhere.
+- Your personal data lives only in `data/wrapped.json`, which git ignores.
+- The local server listens on `127.0.0.1` unless you set `HOST` yourself.
+- The OpenCode database is opened **read-only**.
 
-## Структура
+## Project structure
 
 ```
-app/                    веб-приложение: статические ES-модули, без сборки
-  js/stories/           по модулю на группу историй
-  js/gl/                WebGL-фоны и глобус
-  js/i18n/              тексты интерфейса: ru.js и en.js
+app/                    the web app: static ES modules, no build step
+  js/stories/           one module per group of stories
+  js/gl/                WebGL backgrounds and the globe
+  js/i18n/              interface texts: en.js and ru.js
 collector/
-  index.mjs             вход `npm run collect`
-  sources/opencode-db.mjs  чтение SQLite: сессии, сообщения, инструменты
-  build/                данные → data/wrapped.json
+  index.mjs             entry point of `npm run collect`
+  sources/opencode-db.mjs  reads SQLite: sessions, messages, tools
+  build/                turns raw data into data/wrapped.json
 scripts/                serve, check, screenshot
-data/wrapped.json       твои итоги (git-ignored)
+data/wrapped.json       your results (git-ignored)
 ```
 
-## Лицензия
+## License
 
-MIT. Основа вдохновлена [claude-wrapped-2026](https://github.com/tipsai/claude-wrapped-2026) (MIT): плеер историй, WebGL-фоны и генеративная музыка.
+MIT. Based on [claude-wrapped-2026](https://github.com/tipsai/claude-wrapped-2026) (MIT): the story player, WebGL backgrounds and generative music.
