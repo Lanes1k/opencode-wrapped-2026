@@ -1,0 +1,11 @@
+{
+  "lang": "ru",
+  "gender": "m",
+  "name": "",
+  "year": 2026,
+  "dbPath": "~/.local/share/opencode/opencode.db",
+  "city": null,
+  "plan": null,
+  "renameProjects": {},
+  "hideProjects": []
+}

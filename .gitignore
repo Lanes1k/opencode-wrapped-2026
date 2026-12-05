@@ -1,0 +1,13 @@
+# Personal data never goes into git.
+data/raw/
+data/wrapped.json
+data/wrapped.*.json
+wrapped.config.json
+node_modules/
+.DS_Store
+*.log
+.shots/
+.shots-*/
+.tmp/
+app/assets/fonts/local/
+app/assets/img/generated/

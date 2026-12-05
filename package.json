@@ -1,0 +1,16 @@
+﻿{
+  "name": "opencode-wrapped-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your year with OpenCode and OpenChamber, told like a music-app year-in-review. A local, mobile-first web app.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "npm run collect && npm run serve",
+    "collect": "node collector/index.mjs",
+    "collect:fast": "node collector/index.mjs --no-git",
+    "check": "node scripts/check-data.mjs",
+    "serve": "node scripts/serve.mjs",
+    "shots": "node scripts/screenshot.mjs"
+  }
+}
